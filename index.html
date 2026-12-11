@@ -3,12 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Muhamad Akda Barri | Educational AI Researcher</title>
-    
+    <title>Muhamad Akda Fathul Barri | Educational AI Researcher</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
@@ -16,13 +15,15 @@
             --bg: #ffffff;
             --text-primary: #111827;
             --text-secondary: #4b5563;
+            --text-muted: #6b7280;
             --border: #e5e7eb;
-            --accent: #000000;
+            --accent: #004f90;
             --surface: #f9fafb;
+            --badge-bg: #eef2ff;
+            --badge-text: #1e40af;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
-
         html, body { height: 100%; scroll-behavior: smooth; }
 
         body {
@@ -34,90 +35,111 @@
             flex-direction: column;
         }
 
-        .container { max-width: 900px; margin: 0 auto; padding: 0 24px; width: 100%; }
+        .container { max-width: 960px; margin: 0 auto; padding: 0 24px; width: 100%; }
 
         /* NAVIGATION */
-        header { border-bottom: 1px solid var(--border); background: #fff; position: sticky; top: 0; z-index: 100; }
-        .nav-container { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 0; }
-        .nav-brand { font-weight: 700; font-size: 1.1rem; cursor: pointer; letter-spacing: -0.02em; }
-        .nav-links { display: flex; gap: 1.5rem; font-size: 0.9rem; font-weight: 500; color: var(--text-secondary); }
-        .nav-link { cursor: pointer; transition: color 0.2s; }
+        header { border-bottom: 1px solid var(--border); background: rgba(255,255,255,0.96); backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 100; }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 0; gap: 1rem; }
+        .nav-brand { font-weight: 700; font-size: 1.05rem; cursor: pointer; letter-spacing: -0.02em; white-space: nowrap; }
+        .nav-links { display: flex; gap: 1.35rem; font-size: 0.9rem; font-weight: 500; color: var(--text-secondary); flex-wrap: wrap; justify-content: center; }
+        .nav-link { cursor: pointer; transition: color 0.2s; padding-bottom: 2px; border-bottom: 2px solid transparent; }
         .nav-link:hover, .nav-link.active { color: var(--text-primary); border-bottom: 2px solid var(--text-primary); }
 
         main { flex: 1; }
-        section { display: none; padding: 3rem 0; animation: fadeIn 0.4s ease; }
+        section { display: none; padding: 2.75rem 0 3.5rem; animation: fadeIn 0.35s ease; }
         section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-
-        /* HOME SECTION */
+        /* HOME HERO */
         .profile-hero { display: flex; gap: 2rem; align-items: flex-start; margin-bottom: 3rem; }
-        .profile-img-container { flex-shrink: 0; width: 200px; height: 200px; background: var(--surface); border-radius: 12px; border: 1px solid var(--border); overflow: hidden; }
+        .profile-img-container { flex-shrink: 0; width: 205px; height: 205px; background: var(--surface); border-radius: 14px; border: 1px solid var(--border); overflow: hidden; }
         .profile-img-container img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        
-        .about-brief h1 { font-size: 2.25rem; font-weight: 800; letter-spacing: -0.04em; margin-bottom: 0.75rem; line-height: 1.1; }
-        .about-text { font-size: 0.95rem; color: var(--text-secondary); margin-bottom: 0.85rem; text-align: justify; }
-        
-        /* INLINE LINKS */
-        .inline-link { color: var(--text-primary); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--text-secondary); transition: border-color 0.2s; }
-        .inline-link:hover { border-bottom-color: var(--text-primary); }
 
-        /* RECOGNITION (News Style) */
-        .recognition-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
-        .news-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
-        .news-img { width: 100%; height: 160px; background: #eaeaea; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; color: #888; border-bottom: 1px solid var(--border); overflow: hidden; }
-        .news-img img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-        .news-content { padding: 1.25rem; }
-        .news-label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 0.5rem; display: block; }
-        .news-title { font-size: 0.95rem; font-weight: 700; line-height: 1.4; color: var(--text-primary); }
+        .about-brief h1 { font-size: 2.15rem; font-weight: 800; letter-spacing: -0.04em; margin-bottom: 0.35rem; line-height: 1.15; }
+        .role-subtitle { font-size: 0.92rem; font-weight: 600; color: var(--accent); margin-bottom: 1rem; }
+        .about-text { font-size: 0.94rem; color: var(--text-secondary); margin-bottom: 0.8rem; text-align: justify; }
+
+        .inline-link { color: var(--accent); font-weight: 600; text-decoration: none; border-bottom: 1px solid rgba(0, 79, 144, 0.35); transition: border-color 0.2s, opacity 0.2s; }
+        .inline-link:hover { opacity: 0.85; border-bottom-color: var(--accent); }
+
+        .img-placeholder { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.45rem; background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%); color: #6b7280; font-size: 0.78rem; font-weight: 600; text-align: center; padding: 1rem; }
+        .img-placeholder i { font-size: 1.65rem; color: var(--accent); }
 
         /* HEADINGS */
-        .section-header { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 2rem; border-bottom: 2px solid var(--text-primary); display: inline-block; padding-bottom: 4px; }
+        .section-header { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 1.5rem; border-bottom: 2px solid var(--text-primary); display: inline-block; padding-bottom: 4px; }
+        .subsection-header { font-size: 1.1rem; font-weight: 700; color: var(--text-primary); margin: 2.25rem 0 1rem; display: flex; align-items: center; gap: 0.5rem; }
 
-        /* EXPERIENCE & PROJECTS */
-        .item-row { margin-bottom: 2.5rem; }
-        .item-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.5rem; }
-        .item-title { font-size: 1.1rem; font-weight: 700; }
-        .item-date { font-size: 0.85rem; color: var(--text-secondary); font-weight: 500; }
-        .item-subtitle { font-size: 0.9rem; font-weight: 600; color: var(--text-primary); margin-bottom: 0.75rem; }
-        .item-desc { font-size: 0.9rem; color: var(--text-secondary); list-style-position: inside; }
-        .item-desc li { margin-bottom: 0.4rem; }
+        /* RECOGNITION */
+        .recognition-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; margin-top: 0.5rem; }
+        .news-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.2s, box-shadow 0.2s; }
+        .news-card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,0.05); }
+        .news-img { width: 100%; height: 165px; background: #eaeaea; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; color: #888; border-bottom: 1px solid var(--border); overflow: hidden; }
+        .news-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .news-icon-banner { width: 100%; height: 105px; background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%); display: flex; align-items: center; justify-content: center; border-bottom: 1px solid var(--border); color: var(--accent); font-size: 2rem; }
+        .news-content { padding: 1.15rem; flex: 1; display: flex; flex-direction: column; }
+        .news-label { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent); margin-bottom: 0.4rem; display: block; }
+        .news-title { font-size: 0.94rem; font-weight: 700; line-height: 1.38; color: var(--text-primary); margin-bottom: 0.4rem; }
+        .news-desc { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.45; }
 
-        /* PROJECT GRID */
-        .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem; }
-        .project-card { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--surface); }
-        .project-img-box { width: 100%; height: 200px; background: #eaeaea; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 0.85rem; color: #888; overflow: hidden; }
-        .project-img-box img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-        .project-info { padding: 1.5rem; }
-        .project-summary { font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.75rem; line-height: 1.5; }
+        /* CERTIFICATES */
+        .cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.9rem; }
+        .cert-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 0.9rem 1.05rem; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; }
+        .cert-name { font-size: 0.88rem; font-weight: 700; color: var(--text-primary); }
+        .cert-issuer { font-size: 0.78rem; color: var(--text-secondary); }
+        .cert-date { font-size: 0.75rem; font-weight: 600; color: var(--text-muted); white-space: nowrap; }
 
-        /* PUBLICATIONS */
-        .pub-item { font-size: 0.95rem; margin-bottom: 1.5rem; padding-left: 1rem; border-left: 2px solid var(--text-primary); line-height: 1.6; }
-        .pub-contribution { font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.5rem; display: block; background: var(--surface); padding: 8px 12px; border-radius: 4px; border: 1px solid var(--border); }
+        /* FILTER PILLS */
+        .filter-bar { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.75rem; }
+        .filter-btn { background: var(--surface); border: 1px solid var(--border); color: var(--text-secondary); padding: 0.45rem 0.95rem; border-radius: 999px; font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: all 0.2s; font-family: inherit; }
+        .filter-btn:hover { border-color: var(--text-primary); color: var(--text-primary); }
+        .filter-btn.active { background: var(--text-primary); color: #ffffff; border-color: var(--text-primary); }
+
+        /* EXPERIENCE */
+        .item-row { margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); }
+        .item-row:last-child { border-bottom: none; }
+        .item-row.hidden { display: none; }
+        .item-header { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 0.35rem; }
+        .item-title { font-size: 1.06rem; font-weight: 700; color: var(--text-primary); }
+        .item-date { font-size: 0.83rem; color: var(--text-secondary); font-weight: 500; white-space: nowrap; }
+        .item-subtitle { font-size: 0.89rem; font-weight: 600; color: var(--accent); margin-bottom: 0.6rem; }
+        .item-desc { font-size: 0.89rem; color: var(--text-secondary); padding-left: 1.1rem; }
+        .item-desc li { margin-bottom: 0.35rem; }
+
+        /* PROJECTS */
+        .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
+        .project-card { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--surface); display: flex; flex-direction: column; }
+        .project-img-box { width: 100%; height: 190px; background: #eaeaea; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .project-img-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .project-info { padding: 1.35rem; flex: 1; display: flex; flex-direction: column; }
+        .project-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; }
+        .project-date { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; white-space: nowrap; }
+        .project-summary { font-size: 0.86rem; color: var(--text-secondary); margin-top: 0.65rem; line-height: 1.52; flex: 1; }
+        .project-link { display: inline-flex; align-items: center; gap: 0.35rem; margin-top: 0.9rem; font-size: 0.82rem; font-weight: 600; color: var(--accent); text-decoration: none; }
+        .project-link:hover { text-decoration: underline; }
+
+        /* PUBLICATIONS & SERVICES */
+        .pub-group.hidden { display: none; }
+        .pub-item { font-size: 0.92rem; margin-bottom: 1.35rem; padding-left: 1rem; border-left: 2px solid var(--text-primary); line-height: 1.58; }
+        .pub-meta-row { display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap; margin-top: 0.45rem; }
+        .pub-badge { font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--badge-bg); color: var(--badge-text); }
+        .pub-contribution { font-size: 0.82rem; color: var(--text-secondary); margin-top: 0.45rem; display: block; background: var(--surface); padding: 8px 12px; border-radius: 6px; border: 1px solid var(--border); }
 
         /* CV SECTION */
-        .cv-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 3rem; text-align: center; }
-        .download-btn { display: inline-flex; align-items: center; gap: 8px; background: var(--text-primary); color: #fff; padding: 0.75rem 1.5rem; border-radius: 6px; font-weight: 600; text-decoration: none; margin-top: 1.5rem; transition: background 0.2s; }
+        .cv-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 2.75rem 2rem; text-align: center; }
+        .cv-actions { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; }
+        .download-btn { display: inline-flex; align-items: center; gap: 8px; background: var(--text-primary); color: #fff; padding: 0.75rem 1.4rem; border-radius: 6px; font-weight: 600; font-size: 0.9rem; text-decoration: none; transition: background 0.2s; }
         .download-btn:hover { background: #374151; }
+        .download-btn.secondary { background: #fff; color: var(--text-primary); border: 1px solid var(--border); }
+        .download-btn.secondary:hover { background: #f3f4f6; }
 
         /* FOOTER */
-        footer { border-top: 1px solid var(--border); padding: 2.5rem 0; margin-top: auto; font-size: 0.85rem; color: var(--text-secondary); }
-        .footer-flex { display: flex; justify-content: space-between; align-items: center; }
+        footer { border-top: 1px solid var(--border); padding: 2rem 0; margin-top: auto; font-size: 0.84rem; color: var(--text-secondary); }
+        .footer-flex { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
 
         @media (max-width: 768px) {
             .profile-hero { flex-direction: column; text-align: center; align-items: center; }
-            .about-text { text-align: center; }
-            .item-header { flex-direction: column; gap: 0.25rem; align-items: flex-start; }
+            .about-text { text-align: left; }
+            .item-header { flex-direction: column; gap: 0.2rem; align-items: flex-start; }
             .nav-brand { display: none; }
             .nav-container { justify-content: center; }
         }
@@ -141,41 +163,41 @@
     </header>
 
     <main class="container">
-        
+
+        <!-- HOME -->
         <section id="home" class="active">
             <div class="profile-hero">
                 <div class="profile-img-container">
-                    <img src="images/pp.png" alt="Muhamad Akda Barri">
+                    <img src="images/pp.png" alt="Muhamad Akda Fathul Barri">
                 </div>
                 <div class="about-brief">
                     <h1>Muhamad Akda Fathul Barri</h1>
+                    <div class="role-subtitle">M.Ed. Candidate in Computer Science (Fast-Track) &middot; Educational AI Researcher</div>
                     <p class="about-text">
-                        Hello! I am currently pursuing a Bachelor's degree in Information Systems and Technology Education at the <strong>Indonesia University of Education (UPI)</strong>. Alongside my studies, I work as an Undergraduate Researcher focusing on AI-mediated learning systems under the supervision of <a href="https://scholar.google.com/citations?user=f2CeMUMAAAAJ" target="_blank" class="inline-link">Rizki Hikmawan, M.Pd.</a> and <a href="https://scholar.google.com/citations?user=P-awTsUAAAAJ" target="_blank" class="inline-link">Dr. Suprih Widodo</a>, with academic guidance from <a href="https://scholar.google.com/citations?user=EOVUYkEAAAAJ" target="_blank" class="inline-link">Nuur Wachid Abdul Majid, M.Pd.</a>
+                        Hello! I am a Fast-Track Master's student in Computer Science Education at <strong>Universitas Pendidikan Indonesia (UPI), Bandung</strong> (Aug 2026–Present), while completing my Bachelor's degree in Information Systems and Technology Education at UPI Purwakarta (GPA 3.80/4.00). My research explores AI-mediated learning ecosystems under the supervision of <a href="https://scholar.google.com/citations?hl=en&user=rrTDqQ4AAAAJ" target="_blank" class="inline-link">Dr. Wahyudin</a> (Master's Advisor), <a href="https://scholar.google.com/citations?user=f2CeMUMAAAAJ" target="_blank" class="inline-link">Dr. Rizki Hikmawan</a>, and <a href="https://scholar.google.com/citations?user=P-awTsUAAAAJ" target="_blank" class="inline-link">Assoc. Prof. Suprih Widodo</a>, with undergraduate academic advising from <a href="https://scholar.google.com/citations?user=EOVUYkEAAAAJ" target="_blank" class="inline-link">Assoc. Prof. Nuur Wachid Abdul Majid</a>, alongside research training under <a href="https://people.cs.uchicago.edu/~haryadi/" target="_blank" class="inline-link">Prof. Haryadi Gunawi</a> (University of Chicago).
                     </p>
                     <p class="about-text">
-                        Additionally, I serve as a Teaching Assistant for the Digital Literacy Course at UPI, where I support students in developing their technological competencies. Furthermore, I contribute to research and development, focusing on innovative projects like SEKAPAI and Venn-App that drive educational advancements.
+                        In teaching and academic service, I serve as a Teaching Assistant for <em>Research Methods in Computing</em> (224+ undergraduates across 4 cohorts) and previously <em>Digital Literacy</em> (113+ students), Managing Editor of <em>INTEGRATED Journal</em>, Invited Reviewer for Scopus Q1/Q2 journals, Google Student Ambassador, and Peer AI Facilitator with Plan Indonesia. I also lead the engineering of educational AI platforms including <strong>SOPHIA</strong>, <strong>SNAG</strong>, <strong>EPISTEME</strong>, <strong>ARKA</strong>, and <strong>Venn-App</strong>.
                     </p>
                     <p class="about-text">
-                        <strong>Research Interests:</strong> Educational Artificial Intelligence (AIED), Computational Thinking, Human-Computer Interaction (HCI), Intelligent Tutoring Systems, and Assessment-as-Learning.
+                        <strong>Research Interests:</strong> Educational Artificial Intelligence (AIED), Human–GenAI Collaborative Assessment, Computational Thinking, Human–Computer Interaction (HCI), Intelligent Tutoring Systems, and Learning Analytics.
                     </p>
                     <p class="about-text">
-                        My motivation is to forge adaptive human-AI collaboration to catalyze holistic learning outcomes, aiming to ensure that technological innovation is grounded in measurable cognitive and epistemic advancements in educational ecosystems.
-                    </p>
-                    <p class="about-text">
-                        Find more about my background here <a href="#" onclick="showSection('cv')" class="inline-link">[Resume]</a>.
+                        Find my complete academic record in <a href="#cv" onclick="showSection('cv'); return false;" class="inline-link">[Curriculum Vitae]</a>.
                     </p>
                 </div>
             </div>
 
-            <h2 class="section-header">Recognition</h2>
+            <h2 class="section-header">Recognition &amp; Honors</h2>
             <div class="recognition-grid">
                 <div class="news-card">
                     <div class="news-img">
                         <img src="images/mapres1.png" alt="Mapres PSTI Achievement">
                     </div>
                     <div class="news-content">
-                        <span class="news-label">Achievement</span>
-                        <h3 class="news-title">1st Place Outstanding Student - PSTI Department 2026</h3>
+                        <span class="news-label">Achievement &middot; 2026</span>
+                        <h3 class="news-title">1st Place Outstanding Student &ndash; PSTI Department</h3>
+                        <p class="news-desc">Awarded top undergraduate honors in Information Systems &amp; Technology Education, UPI.</p>
                     </div>
                 </div>
                 <div class="news-card">
@@ -183,8 +205,9 @@
                         <img src="images/mapres.png" alt="Mapres UPI Achievement">
                     </div>
                     <div class="news-content">
-                        <span class="news-label">Achievement</span>
-                        <h3 class="news-title">1st Place Outstanding Student - UPI Purwakarta Campus 2026</h3>
+                        <span class="news-label">Achievement &middot; 2026</span>
+                        <h3 class="news-title">1st Place Outstanding Student &ndash; UPI Purwakarta Campus</h3>
+                        <p class="news-desc">Selected as campus-level Pilmapres representative for academic research and leadership impact.</p>
                     </div>
                 </div>
                 <div class="news-card">
@@ -192,66 +215,286 @@
                         <img src="images/garuda.png" alt="Garuda ACE Selection">
                     </div>
                     <div class="news-content">
-                        <span class="news-label">Selection</span>
-                        <h3 class="news-title">Selected as Top 50 Mentee - GARUDA ACE (CS-UChicago Mentorship)</h3>
+                        <span class="news-label">Selection &middot; 2025&ndash;2026</span>
+                        <h3 class="news-title">Top 50 Mentee &ndash; SYAIR / GARUDA ACE (University of Chicago)</h3>
+                        <p class="news-desc">Selected nationwide for intensive CS &amp; AI systems research training under Prof. Haryadi Gunawi.</p>
+                    </div>
+                </div>
+                <div class="news-card">
+                    <div class="news-img"><img src="images/iseist.png" alt="ISEIST 2026 Malaysia" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"><div class="img-placeholder" style="display:none;"><i class="fa-solid fa-earth-asia"></i><span>Placeholder: images/iseist.png</span></div></div>
+                    <div class="news-content">
+                        <span class="news-label">International Conference &middot; 2026</span>
+                        <h3 class="news-title">International Presenter &ndash; ISEIST 2026 (Malaysia)</h3>
+                        <p class="news-desc">Presented the RKI-funded SNAG Socratic AI-Gamification architecture for inclusive primary numeracy in Malaysia.</p>
+                    </div>
+                </div>
+                <div class="news-card">
+                    <div class="news-img"><img src="images/best-presenter.jpg" alt="Best Presenter Awards" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"><div class="img-placeholder" style="display:none;"><i class="fa-solid fa-award"></i><span>Placeholder: images/best-presenter.jpg</span></div></div>
+                    <div class="news-content">
+                        <span class="news-label">Conference Awards &middot; 2025&ndash;2026</span>
+                        <h3 class="news-title">2&times; Best Presenter (SULE-IC 7th 2026 &amp; ICETI 2nd 2025)</h3>
+                        <p class="news-desc">Recognized for presenting the CAAN AI-gamification framework and Assessment-as-Learning research.</p>
+                    </div>
+                </div>
+                <div class="news-card">
+                    <div class="news-img"><img src="images/ta-gsa.jpg" alt="Teaching Assistant & Google Student Ambassador" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"><div class="img-placeholder" style="display:none;"><i class="fa-solid fa-chalkboard-user"></i><span>Placeholder: images/ta-gsa.jpg</span></div></div>
+                    <div class="news-content">
+                        <span class="news-label">Teaching &amp; Leadership &middot; 2025&ndash;2026</span>
+                        <h3 class="news-title">Teaching Assistant &amp; Google Student Ambassador</h3>
+                        <p class="news-desc">Mentored 224+ students in Research Methods &amp; 113+ in Digital Literacy; campus liaison for Google Indonesia.</p>
+                    </div>
+                </div>
+                <div class="news-card">
+                    <div class="news-img"><img src="images/editorial-reviewer.jpg" alt="Managing Editor & Reviewer" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"><div class="img-placeholder" style="display:none;"><i class="fa-solid fa-magnifying-glass-chart"></i><span>Placeholder: images/editorial-reviewer.jpg</span></div></div>
+                    <div class="news-content">
+                        <span class="news-label">Editorial &amp; Peer Review &middot; 2026</span>
+                        <h3 class="news-title">Managing Editor &amp; Scopus Q1/Q2 Reviewer</h3>
+                        <p class="news-desc">Managing Editor at <em>INTEGRATED</em>; Invited/Sub-Reviewer for <em>EAIT, JISE, IJoST, PLOS ONE</em> (Q1) and <em>IJSG, JEO</em> (Q2).</p>
+                    </div>
+                </div>
+                <div class="news-card">
+                    <div class="news-img"><img src="images/plan-indonesia.png" alt="Peer AI Facilitator Plan Indonesia" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"><div class="img-placeholder" style="display:none;"><i class="fa-solid fa-handshake-angle"></i><span>Placeholder: images/plan-indonesia.png</span></div></div>
+                    <div class="news-content">
+                        <span class="news-label">Community Impact &middot; 2026</span>
+                        <h3 class="news-title">Peer AI Facilitator &ndash; Plan Indonesia &amp; UPI</h3>
+                        <p class="news-desc">Mentoring adolescent learners and pre-service educators on ethical, child-safe generative AI literacy.</p>
                     </div>
                 </div>
             </div>
+
         </section>
 
+        <!-- EXPERIENCE -->
         <section id="experience">
-            <h2 class="section-header">Research & Experience</h2>
-            
-            <div class="item-row">
+            <h2 class="section-header">Research, Teaching &amp; Work Experience</h2>
+            <div class="filter-bar">
+                <button class="filter-btn active" onclick="filterExp('all', this)">All (17)</button>
+                <button class="filter-btn" onclick="filterExp('research', this)">Research (6)</button>
+                <button class="filter-btn" onclick="filterExp('work', this)">Teaching &amp; Industry (7)</button>
+                <button class="filter-btn" onclick="filterExp('org', this)">Leadership &amp; Organizations (4)</button>
+            </div>
+
+            <div class="item-row" data-cat="research">
                 <div class="item-header">
-                    <div class="item-title">Indonesia University of Education (UPI)</div>
-                    <div class="item-date">Mar 2025 – Present</div>
+                    <div class="item-title">Graduate Research Assistant</div>
+                    <div class="item-date">Aug 2026 &ndash; Present</div>
                 </div>
-                <div class="item-subtitle">Research Assistant & UX Researcher</div>
+                <div class="item-subtitle">Indonesia University of Education (Supervisor: Dr. Rizki Hikmawan)</div>
                 <ul class="item-desc">
-                    <li>Supported empirical and conceptual research on AI-mediated learning by assisting literature synthesis, data interpretation, and refinement of research questions within computer science education contexts.</li>
-                    <li>Developed AI-based scaffolding systems for programming education.</li>
-                    <li>Conducted theory-informed user research to examine learner interaction patterns with AI-assisted educational systems (UpMySkill LMS).</li>
+                    <li>Lead system architecture and empirical evaluation for <strong>BrainVit</strong> (neuro-cognitive visual learning platform) and human-in-the-loop GenAI automated essay scoring pipelines.</li>
+                    <li>Investigate procedural convergence versus pedagogical alignment between expert human educators and multi-agent LLM evaluators across 200+ assessment tasks.</li>
                 </ul>
             </div>
 
-            <div class="item-row">
+            <div class="item-row" data-cat="work">
                 <div class="item-header">
-                    <div class="item-title">Kodland</div>
-                    <div class="item-date">Feb 2026 – Present</div>
+                    <div class="item-title">Teaching Assistant &ndash; Research Methods in Computing</div>
+                    <div class="item-date">Aug 2026 &ndash; Jan 2027</div>
                 </div>
-                <div class="item-subtitle">Roblox Studio Tutor (Remote)</div>
+                <div class="item-subtitle">Indonesia University of Education (Dept. of Information Systems &amp; Technology)</div>
                 <ul class="item-desc">
-                    <li>Mentored over 12+ students weekly in 1-on-1 and group sessions, focusing on Lua scripting and 3D environment mechanics.</li>
-                    <li>Achieved a 95% project completion rate by simplifying complex programming concepts for diverse age groups.</li>
+                    <li>Designed an agile studio-based classroom pedagogy to mentor <strong>224+ undergraduate students</strong> across 4 parallel course cohorts.</li>
+                    <li>Structured evaluation rubrics and guided <strong>22 student research teams</strong> through Systematic Literature Reviews (SLRs) and empirical research designs.</li>
+                    <li>Developed a Four-Tier Human-GenAI Alignment framework utilized as a core thesis instrument to observe student-AI research decision chains.</li>
                 </ul>
             </div>
 
-            <div class="item-row">
+            <div class="item-row" data-cat="org">
                 <div class="item-header">
-                    <div class="item-title">Teman Ambiss</div>
-                    <div class="item-date">Aug 2025 – Mar 2026</div>
+                    <div class="item-title">Google Student Ambassador (GSA)</div>
+                    <div class="item-date">Oct 2026 &ndash; Present</div>
                 </div>
-                <div class="item-subtitle">Research and Development Intern</div>
+                <div class="item-subtitle">Google Indonesia</div>
                 <ul class="item-desc">
-                    <li>Developed AI-driven prototypes for educational technology applications.</li>
-                    <li>Conducted data analysis to optimize adaptive learning systems.</li>
+                    <li>Spearhead campus-wide developer workshops on responsible generative AI adoption and cloud computing, engaging 150+ university students.</li>
+                    <li>Act as primary university liaison for Google programs, hackathons, and student developer initiatives.</li>
+                </ul>
+            </div>
+
+            <div class="item-row" data-cat="research">
+                <div class="item-header">
+                    <div class="item-title">Research Assistant &ndash; Indonesian Collaborative Research Grant (RKI)</div>
+                    <div class="item-date">Mar 2026 &ndash; Present</div>
+                </div>
+                <div class="item-subtitle">Indonesia University of Education (Supervisor: Assoc. Prof. Suprih Widodo)</div>
+                <ul class="item-desc">
+                    <li>Engineered and deployed the <strong>SNAG (Smart Numeracy AI-Gamification)</strong> platform funded under the national RKI multi-university grant consortium.</li>
+                    <li>Formulated mathematical models and adaptive Socratic scaffolding algorithms to foster Computational Thinking in elementary numeracy learning.</li>
+                </ul>
+            </div>
+
+            <div class="item-row" data-cat="org">
+                <div class="item-header">
+                    <div class="item-title">Peer AI Facilitator</div>
+                    <div class="item-date">Mar 2026 &ndash; Present</div>
+                </div>
+                <div class="item-subtitle">Plan Indonesia &amp; Indonesia University of Education</div>
+                <ul class="item-desc">
+                    <li>Mentor adolescent learners and pre-service educators on leveraging ethical, child-safe generative AI tools for learning and digital creative expression.</li>
+                    <li>Co-design interactive community training modules on digital safety and computational thinking.</li>
+                </ul>
+            </div>
+
+            <div class="item-row" data-cat="work">
+                <div class="item-header">
+                    <div class="item-title">Computational Logic &amp; Game Development Tutor (Remote)</div>
+                    <div class="item-date">Feb 2026 &ndash; Present</div>
+                </div>
+                <div class="item-subtitle">Kodland</div>
+                <ul class="item-desc">
+                    <li>Deliver weekly 1-on-1 and small-group instructional sessions in Lua scripting, 3D spatial mechanics, and algorithmic thinking to <strong>24+ students</strong>.</li>
+                    <li>Maintained a <strong>95% course completion rate</strong> and supervised <strong>32+ individual game development lifecycles</strong> from prototyping to deployment.</li>
+                </ul>
+            </div>
+
+            <div class="item-row" data-cat="work">
+                <div class="item-header">
+                    <div class="item-title">Lead Full-Stack Developer (Freelance / Contract)</div>
+                    <div class="item-date">Dec 2025 &ndash; Present</div>
+                </div>
+                <div class="item-subtitle">Panji Nusantara Educational Foundation</div>
+                <ul class="item-desc">
+                    <li>Architected and launched an integrated academic web portal from scratch, actively serving <strong>300+ students, faculty, and parents</strong>.</li>
+                    <li>Implemented responsive modules for digital curriculum dissemination and student academic tracking with 99.8% uptime.</li>
+                </ul>
+            </div>
+
+            <div class="item-row" data-cat="work">
+                <div class="item-header">
+                    <div class="item-title">Founder &amp; Lead Technical Consultant</div>
+                    <div class="item-date">Feb 2026 &ndash; Jul 2026</div>
+                </div>
+                <div class="item-subtitle">Kyta Project (Independent Software &amp; Research Tooling)</div>
+                <ul class="item-desc">
+                    <li>Founded an independent consultancy delivering tailored software solutions, interactive web platforms, and research automation tools for <strong>14+ undergraduate and graduate clients</strong>.</li>
+                    <li>Built bespoke data pipelines, analytical dashboards, and publication-ready LaTeX/APA formatting workflows.</li>
+                </ul>
+            </div>
+
+            <div class="item-row" data-cat="work">
+                <div class="item-header">
+                    <div class="item-title">R&amp;D Software Engineering Intern</div>
+                    <div class="item-date">Aug 2025 &ndash; Mar 2026</div>
+                </div>
+                <div class="item-subtitle">Teman Ambiss (TASEE EdTech)</div>
+                <ul class="item-desc">
+                    <li>Developed adaptive software prototypes and recommendation algorithms for educational technology applications.</li>
+                    <li>Analyzed learner engagement telemetry to optimize interactive content pacing and platform retention.</li>
+                </ul>
+            </div>
+
+            <div class="item-row" data-cat="work">
+                <div class="item-header">
+                    <div class="item-title">Lead IT &amp; Systems Developer (Contract)</div>
+                    <div class="item-date">Dec 2025 &ndash; Feb 2026</div>
+                </div>
+                <div class="item-subtitle">Darul Ulum Micro-School Platform</div>
+                <ul class="item-desc">
+                    <li>Engineered a <strong>100% zero-dependency serverless</strong> institutional portal built with Next.js, eliminating server maintenance costs.</li>
+                    <li>Evaluated system architecture against <strong>ISO/IEC 25010</strong> standards, demonstrating superior Performance Efficiency and Green Computing metrics.</li>
+                </ul>
+            </div>
+
+            <div class="item-row" data-cat="research">
+                <div class="item-header">
+                    <div class="item-title">Research Scholar (Remote), SYAIR Training Program</div>
+                    <div class="item-date">Aug 2025 &ndash; Jan 2026</div>
+                </div>
+                <div class="item-subtitle">University of Chicago (Advisor: Prof. Haryadi Gunawi)</div>
+                <ul class="item-desc">
+                    <li>Selected into a national cohort of 50 student researchers for intensive systems and AI research training.</li>
+                    <li>Critically reviewed 40+ CSEd articles across ACM SIGCSE, AIED, ICER, and Koli Calling, and replicated 5+ empirical studies in Indonesian contexts.</li>
+                </ul>
+            </div>
+
+            <div class="item-row" data-cat="research">
+                <div class="item-header">
+                    <div class="item-title">UX Researcher &amp; Learning Analytics Lead</div>
+                    <div class="item-date">May 2025 &ndash; Jan 2026</div>
+                </div>
+                <div class="item-subtitle">UPI Research Collaboration with Axioo LMS (UpMySkill)</div>
+                <ul class="item-desc">
+                    <li>Conducted theory-grounded UX research examining learner behavioral patterns within AI-assisted LMS modules.</li>
+                    <li>Translated cognitive load theory and self-regulated learning principles into interface improvements, raising task completion by 18%.</li>
+                </ul>
+            </div>
+
+            <div class="item-row" data-cat="research">
+                <div class="item-header">
+                    <div class="item-title">Research Assistant</div>
+                    <div class="item-date">Mar 2025 &ndash; Nov 2025</div>
+                </div>
+                <div class="item-subtitle">Indonesia University of Education (SEKAPAI Project)</div>
+                <ul class="item-desc">
+                    <li>Engineered the frontend interface and response-constrained prompt architecture for <strong>SEKAPAI</strong>, an AI scaffolding platform for novice programmers.</li>
+                    <li>Collected and analyzed 1,000+ student interaction log traces to evaluate assessment-as-learning outcomes.</li>
+                </ul>
+            </div>
+
+            <div class="item-row" data-cat="work">
+                <div class="item-header">
+                    <div class="item-title">Teaching Assistant &ndash; Digital Literacy Course</div>
+                    <div class="item-date">Aug 2025 &ndash; Nov 2025</div>
+                </div>
+                <div class="item-subtitle">Indonesia University of Education</div>
+                <ul class="item-desc">
+                    <li>Coordinated instructional sessions and practical lab assessments for <strong>113+ undergraduate students</strong>.</li>
+                    <li>Designed interactive formative assessments and handouts informed by classroom learning analytics.</li>
+                </ul>
+            </div>
+
+            <div class="item-row" data-cat="research">
+                <div class="item-header">
+                    <div class="item-title">Project Lead &amp; UX Coordinator, Virtual Campus Tour</div>
+                    <div class="item-date">May 2025 &ndash; Oct 2025</div>
+                </div>
+                <div class="item-subtitle">UPI Purwakarta Campus</div>
+                <ul class="item-desc">
+                    <li>Managed end-to-end development and iterative usability testing of a 360-degree interactive campus tour system with 200+ prospective student test users.</li>
+                </ul>
+            </div>
+
+            <div class="item-row" data-cat="org">
+                <div class="item-header">
+                    <div class="item-title">Department Staff &ndash; Student Advocacy &amp; Welfare</div>
+                    <div class="item-date">Feb 2024 &ndash; Nov 2024</div>
+                </div>
+                <div class="item-subtitle">HIMA PSTI, Indonesia University of Education</div>
+                <ul class="item-desc">
+                    <li>Managed academic welfare and tuition advocacy programs; chaired <em>MEESTI</em> new student orientation for 100+ incoming undergraduates.</li>
+                </ul>
+            </div>
+
+            <div class="item-row" data-cat="org">
+                <div class="item-header">
+                    <div class="item-title">Active Member &ndash; Web Development &amp; Learning Analytics</div>
+                    <div class="item-date">Nov 2023 &ndash; Jun 2024</div>
+                </div>
+                <div class="item-subtitle">Google Developer Student Club (GDSC) UPI</div>
+                <ul class="item-desc">
+                    <li>Participated in collaborative peer-programming sessions focusing on full-stack architecture and telemetry data analysis.</li>
                 </ul>
             </div>
         </section>
 
+        <!-- PROJECTS -->
         <section id="projects">
             <h2 class="section-header">Selected Projects</h2>
             <div class="project-grid">
-                
                 <div class="project-card">
                     <div class="project-img-box">
                         <img src="images/venn.png" alt="Venn-App Project">
                     </div>
                     <div class="project-info">
-                        <div class="item-title">Venn-App</div>
-                        <div class="item-subtitle">Lead Researcher & Developer</div>
-                        <p class="project-summary">An AI-driven research scaffolding system utilizing Multi-Agent RAG. It provides pedagogical scaffolding for undergraduate researchers, bridging methodology synthesis with advanced prompt engineering.</p>
+                        <div class="project-top">
+                            <div>
+                                <div class="item-title">Venn-App</div>
+                                <div class="item-subtitle">Lead Researcher &amp; Developer</div>
+                            </div>
+                            <span class="project-date">Jan &ndash; Aug 2026</span>
+                        </div>
+                        <p class="project-summary">Engineered an AI-driven research scaffolding and paper curation system utilizing a Multi-Agent RAG architecture, supporting 124+ undergraduate researchers toward Scopus-ready drafts.</p>
+                        <a href="https://venn-app-barres-projects.vercel.app/" target="_blank" class="project-link">Visit App <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
                     </div>
                 </div>
 
@@ -260,9 +503,15 @@
                         <img src="images/du.png" alt="Darul Ulum Project">
                     </div>
                     <div class="project-info">
-                        <div class="item-title">Darul Ulum Micro-School Platform</div>
-                        <div class="item-subtitle">Fullstack Developer</div>
-                        <p class="project-summary">A zero-dependency serverless architecture built with Next.js. Evaluated using ISO 25010 standards, proving superior Performance Efficiency and Green Computing metrics compared to traditional CMS.</p>
+                        <div class="project-top">
+                            <div>
+                                <div class="item-title">Darul Ulum Micro-School Platform</div>
+                                <div class="item-subtitle">Fullstack Developer</div>
+                            </div>
+                            <span class="project-date">Dec 2025 &ndash; Feb 2026</span>
+                        </div>
+                        <p class="project-summary">Architected a 100% zero-dependency serverless Next.js portal. Evaluated against ISO/IEC 25010 standards, proving superior Performance Efficiency and Green Computing metrics.</p>
+                        <a href="https://www.darul-ulum.sch.id/" target="_blank" class="project-link">Visit Site <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
                     </div>
                 </div>
 
@@ -271,9 +520,14 @@
                         <img src="images/sekapai.png" alt="SEKAPAI Project">
                     </div>
                     <div class="project-info">
-                        <div class="item-title">SEKAPAI Platform</div>
-                        <div class="item-subtitle">Fullstack Developer</div>
-                        <p class="project-summary">Developed an AI-based scaffolding platform comprising 4,000+ LOC, integrating guided prompts and adaptive feedback mechanisms. Successfully tested on 40+ students in problem-solving tasks.</p>
+                        <div class="project-top">
+                            <div>
+                                <div class="item-title">SEKAPAI Platform</div>
+                                <div class="item-subtitle">Fullstack Developer</div>
+                            </div>
+                            <span class="project-date">Mar &ndash; Jun 2025</span>
+                        </div>
+                        <p class="project-summary">Developed an AI-based programming scaffolding platform (4,000+ LOC) with response-constrained prompts, tested on 40+ students and logging 1,000+ interaction traces.</p>
                     </div>
                 </div>
 
@@ -282,85 +536,344 @@
                         <img src="images/logisense.png" alt="LogiSense Project">
                     </div>
                     <div class="project-info">
-                        <div class="item-title">LogiSense: Fractured Mind</div>
-                        <div class="item-subtitle">Game Developer</div>
-                        <p class="project-summary">Designed an RPG-based educational game featuring 30+ minutes of gameplay to examine cognitive resilience and decision-making under narrative pressure with 15+ interactive branching scenarios.</p>
+                        <div class="project-top">
+                            <div>
+                                <div class="item-title">LogiSense: Fractured Mind</div>
+                                <div class="item-subtitle">Game Developer</div>
+                            </div>
+                            <span class="project-date">Sep &ndash; Dec 2025</span>
+                        </div>
+                        <p class="project-summary">Designed a failure-free FSM educational RPG (30+ min gameplay, 15+ branching scenarios, 50+ logic variables) to examine cognitive resilience and emotion regulation, published in IJIE.</p>
+                        <a href="https://jurnal.uns.ac.id/ijie/article/view/116761" target="_blank" class="project-link">Read Paper <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="subsection-header"><i class="fa-solid fa-flask"></i> Recent AIED &amp; Full-Stack Systems (2026)</h3>
+            <div class="project-grid">
+                <div class="project-card">
+                    <div class="project-img-box"><img src="images/sophia.png" alt="SOPHIA Platform" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"><div class="img-placeholder" style="display:none;"><i class="fa-solid fa-brain"></i><span>Placeholder: images/sophia.png</span></div></div>
+                    <div class="project-info">
+                        <div class="project-top">
+                            <div>
+                                <div class="item-title">SOPHIA</div>
+                                <div class="item-subtitle">Lead Researcher &amp; Developer (Thesis)</div>
+                            </div>
+                            <span class="project-date">Aug 2026 &ndash; Present</span>
+                        </div>
+                        <p class="project-summary">System for Orchestrated Pedagogical &amp; Human-in-the-loop Assessment. Deployed across two Research Methods cohorts (5A &amp; 5B, 122+ students) with 100% completion, yielding three Scopus-targeted manuscripts.</p>
+                        <a href="https://sophia-ai.web.id/" target="_blank" class="project-link">Visit SOPHIA <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
                     </div>
                 </div>
 
+                <div class="project-card">
+                    <div class="project-img-box"><img src="images/snag.png" alt="SNAG Platform" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"><div class="img-placeholder" style="display:none;"><i class="fa-solid fa-gamepad"></i><span>Placeholder: images/snag.png</span></div></div>
+                    <div class="project-info">
+                        <div class="project-top">
+                            <div>
+                                <div class="item-title">SNAG: Smart Numeracy AI-Gamification</div>
+                                <div class="item-subtitle">Lead Researcher &amp; Full-Stack Developer</div>
+                            </div>
+                            <span class="project-date">Mar 2026 &ndash; Present</span>
+                        </div>
+                        <p class="project-summary">RKI-funded dual-tier Socratic AI gamification platform deployed to 125+ elementary students across 3 provinces. Supported a Q1 journal publication and 3 international conferences (Best Presenter).</p>
+                        <a href="https://snag-phi.vercel.app/" target="_blank" class="project-link">Visit SNAG <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-img-box"><img src="images/episteme.jpg" alt="EPISTEME Platform" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"><div class="img-placeholder" style="display:none;"><i class="fa-solid fa-diagram-project"></i><span>Placeholder: images/episteme.jpg</span></div></div>
+                    <div class="project-info">
+                        <div class="project-top">
+                            <div>
+                                <div class="item-title">EPISTEME</div>
+                                <div class="item-subtitle">Lead Researcher &amp; Developer</div>
+                            </div>
+                            <span class="project-date">Sep 2026</span>
+                        </div>
+                        <p class="project-summary">Multi-agent AI simulation environment guiding undergraduate students in discovering and scoping Computing Education research topics; piloted with 45 students in Research Methods 1.</p>
+                        <a href="http://episteme.web.id/" target="_blank" class="project-link">Visit EPISTEME <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-img-box"><img src="images/arka.jpg" alt="ARKA App" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"><div class="img-placeholder" style="display:none;"><i class="fa-solid fa-puzzle-piece"></i><span>Placeholder: images/arka.jpg</span></div></div>
+                    <div class="project-info">
+                        <div class="project-top">
+                            <div>
+                                <div class="item-title">ARKA</div>
+                                <div class="item-subtitle">Lead Researcher &amp; Developer</div>
+                            </div>
+                            <span class="project-date">Sep 2026 &ndash; Present</span>
+                        </div>
+                        <p class="project-summary">Child-friendly educational application engineered to cultivate Computational Thinking in young learners, backed by a completed Systematic Literature Review and manuscript.</p>
+                        <a href="https://www.arkagame.web.id/" target="_blank" class="project-link">Visit ARKA <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-img-box"><img src="images/panji.jpg" alt="Panji Nusantara Portal" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"><div class="img-placeholder" style="display:none;"><i class="fa-solid fa-school"></i><span>Placeholder: images/panji.jpg</span></div></div>
+                    <div class="project-info">
+                        <div class="project-top">
+                            <div>
+                                <div class="item-title">Panji Nusantara Academic Portal</div>
+                                <div class="item-subtitle">Lead Full-Stack Developer</div>
+                            </div>
+                            <span class="project-date">Dec 2025 &ndash; Present</span>
+                        </div>
+                        <p class="project-summary">Built from scratch as an integrated institutional web portal actively serving 300+ students, faculty, and parents with curriculum dissemination and academic tracking.</p>
+                        <a href="https://www.panjinusantara.sch.id/" target="_blank" class="project-link">Visit Portal <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-img-box"><img src="images/kyta.jpg" alt="Kyta Project" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"><div class="img-placeholder" style="display:none;"><i class="fa-solid fa-laptop-code"></i><span>Placeholder: images/kyta.jpg</span></div></div>
+                    <div class="project-info">
+                        <div class="project-top">
+                            <div>
+                                <div class="item-title">Kyta Project</div>
+                                <div class="item-subtitle">Founder &amp; Lead Technical Consultant</div>
+                            </div>
+                            <span class="project-date">Feb &ndash; Jul 2026</span>
+                        </div>
+                        <p class="project-summary">Independent software and research tooling consultancy delivering custom data pipelines, interactive web platforms, and academic formatting solutions for 14+ undergraduate and graduate clients.</p>
+                        <a href="https://kyta-project.my.id/" target="_blank" class="project-link">Visit Kyta Project <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    </div>
+                </div>
             </div>
         </section>
 
+        <!-- PUBLICATIONS & SERVICES -->
         <section id="publications">
-            <h2 class="section-header">Selected Publications</h2>
-            
-            <div class="pub-item">
-                <strong>M. Akda Barri</strong>, Rizki Hikmawan (2026). Human–GenAI Score Alignment in Rubric-Constrained Essay Assessment: Procedural Convergence Without Pedagogical Equivalence. In <em>Journal of Informatics and Vocational Education</em>.
-                <span class="pub-contribution">[Contribution: 92% – Conceived the original research idea, developed the scoring alignment algorithm, conducted primary data collection, performed all statistical analyses, and authored the full manuscript draft.]</span>
+            <h2 class="section-header">Publications, Conferences &amp; Services</h2>
+            <div class="filter-bar">
+                <button class="filter-btn active" onclick="filterPub('all', this)">All</button>
+                <button class="filter-btn" onclick="filterPub('journals', this)">Journal Articles (8)</button>
+                <button class="filter-btn" onclick="filterPub('conferences', this)">Conferences (8)</button>
+                <button class="filter-btn" onclick="filterPub('services', this)">Editorial &amp; Peer Review (7)</button>
             </div>
 
-            <div class="pub-item">
-                N. Wachid A. Majid, <strong>M. Akda Barri</strong>, Ayu P. Sari, Reisa A. Sodikin, M. Nor Azhari, M. Jhon Prestoza (2026). Vocational Teachers’ Insights on Artificial Intelligence and Computational Thinking Integration. In <em>Journal of Research and Education Studies: e-Saintika</em>.
-                <span class="pub-contribution">[Contribution: 25% – Co-conceptualized the methodology, conducted formal qualitative analysis on teachers’ AI adoption barriers, and co-authored the original draft]</span>
+            <div class="pub-group" data-pub="journals">
+                <h3 class="subsection-header"><i class="fa-solid fa-book-open"></i> Journal Publications</h3>
+
+                <div class="pub-item">
+                    <strong>M. Akda Barri</strong>, Rizki Hikmawan (2026). Human&ndash;GenAI Score Alignment in Rubric-Constrained Essay Assessment: Procedural Convergence Without Pedagogical Equivalence. <em>Journal of Informatics and Vocational Education (JOIVE)</em>.
+                    <div class="pub-meta-row">
+                        <a href="https://journal.uns.ac.id/index.php/joive/article/view/3338" target="_blank" class="inline-link">Article Link</a>
+                    </div>
+                    <span class="pub-contribution">[Actual Contribution: 82% &ndash; Conceived the original research idea, developed the scoring alignment algorithm, conducted primary data collection, performed statistical analyses, and authored the full manuscript.]</span>
+                </div>
+
+                <div class="pub-item">
+                    Suprih Widodo, <strong>M. Akda Barri</strong>, Ayu P. Sari, Hapizah, Intan S. Rufiana, Sumarni (2026). Integrating Artificial Intelligence and Science Education to Support Computational Thinking: A Multi-Model Benchmarking Study in Primary Numeracy. <em>Journal of Educational Technology and Learning Creativity, 4(1)</em>.
+                    <div class="pub-meta-row">
+                        <span class="pub-badge">Scopus Q1</span>
+                        <a href="https://doi.org/10.37251/jetlc.v4i1.3397" target="_blank" class="inline-link">DOI: 10.37251/jetlc.v4i1.3397</a>
+                    </div>
+                    <span class="pub-contribution">[Actual Contribution: 75% &ndash; Formulated the methodology, executed all benchmarking experiments, analyzed the data, and authored the entire manuscript draft.]</span>
+                </div>
+
+                <div class="pub-item">
+                    Ayu P. Sari, <strong>M. Akda Barri</strong>, Rizki Hikmawan, Haruki Miyahara (2026). Hybrid Digital and Traditional Assessments in The Assessment-as-Learning Framework. <em>INVOTEC, 22(1)</em>, 31&ndash;43.
+                    <span class="pub-contribution">[Actual Contribution: 30% &ndash; Synthesized the assessment frameworks and structured the experimental verification layout.]</span>
+                </div>
+
+                <div class="pub-item">
+                    <strong>M. Akda Barri</strong>, Ayu P. Sari, Suprih Widodo (2026). Reducing Cognitive Load in Micro-School Systems through Frugal Interaction Design. <em>Journal of Applied Informatics and Computing, 10(3)</em>, 2305&ndash;2312.
+                    <span class="pub-contribution">[Actual Contribution: 40% &ndash; Main author, formulated the interaction architecture and measured cognitive load metrics.]</span>
+                </div>
+
+                <div class="pub-item">
+                    <strong>M. Akda Barri</strong>, Reisa A. Sodikin, N. Wachid A. Majid, Ayu P. Sari (2026). Beyond &lsquo;Game Over&rsquo;: Engineering a Failure-Free FSM Architecture for Emotion Regulation in Serious Games. <em>Indonesian Journal of Informatics Education (IJIE)</em>.
+                    <div class="pub-meta-row">
+                        <a href="https://jurnal.uns.ac.id/ijie/article/view/116761" target="_blank" class="inline-link">Article Link</a>
+                    </div>
+                    <span class="pub-contribution">[Actual Contribution: 40% &ndash; Main author, engineered the state machine logic and designed the serious game mechanics.]</span>
+                </div>
+
+                <div class="pub-item">
+                    N. Wachid A. Majid, <strong>M. Akda Barri</strong>, Ayu P. Sari, Reisa A. Sodikin, M. Nor Azhari, M. Jhon Prestoza (2026). Vocational Teachers&rsquo; Insights on Artificial Intelligence and Computational Thinking Integration. <em>Journal of Research and Education Studies: e-Saintika</em>.
+                    <div class="pub-meta-row">
+                        <a href="https://journal-center.litpam.com/index.php/e-Saintika/article/view/3660" target="_blank" class="inline-link">Article Link</a>
+                    </div>
+                    <span class="pub-contribution">[Actual Contribution: 25% &ndash; Co-conceptualized the methodology, conducted formal qualitative analysis on teachers&rsquo; AI adoption barriers, and co-authored the original draft.]</span>
+                </div>
+
+                <div class="pub-item">
+                    Suprih Widodo, Aisyah H. Alifah, Jaka Septiadi, Dian P. Sari, <strong>M. Akda Barri</strong>, R. Maulida (2025). Enhancing Computational Thinking in STEM Education through Interactive Programming Media: Evidence of an Equalizing Effect from a Quasi-Experimental Study. <em>Journal of Educational Science and Technology (EST), 11(3)</em>, 161&ndash;171.
+                    <span class="pub-contribution">[Actual Contribution: 20% &ndash; Managed data collection and executed statistical analysis for the quasi-experimental study.]</span>
+                </div>
+
+                <div class="pub-item">
+                    Rizki Hikmawan, Dedi Rohendi, Jaka Septiadi, <strong>M. Akda Barri</strong> (2025). Development of SEKAPAI: An AI-Based Scaffolding Platform for Programming Education. <em>Jurnal Sistem Informasi (JUSIFO), 11(2)</em>, 85&ndash;96.
+                    <div class="pub-meta-row">
+                        <a href="https://jurnal.radenfatah.ac.id/index.php/jusifo/article/view/30467" target="_blank" class="inline-link">Article Link</a>
+                    </div>
+                    <span class="pub-contribution">[Actual Contribution: 25% &ndash; Developed the frontend UI and engineered the AI scaffolding prompts with strict response limitations.]</span>
+                </div>
             </div>
 
-            <div class="pub-item">
-                Rizki Hikmawan, Dedi Rohendi, Jaka Septiadi, <strong>M. Akda Barri</strong> (2025). Development of SEKAPAI: An AI-Based Scaffolding Platform for Programming Education. <em>Jurnal Sistem Informasi (JUSIFO), 11(2)</em>, 85–96.
-                <span class="pub-contribution">[Contribution: 25% – Developed the frontend UI and engineered the AI scaffolding prompts with strict response limitations]</span>
+            <div class="pub-group" data-pub="conferences">
+                <h3 class="subsection-header"><i class="fa-solid fa-microphone-lines"></i> International Conferences</h3>
+
+                <div class="pub-item">
+                    Suprih Widodo, <strong>M. Akda Barri</strong>, Ayu P. Sari, Hapizah, Intan S. Rufiana (2026). Architecting Socratic AI-Gamification for Inclusive Primary Numeracy: Empirical Cognitive Profiling, Sub-Second Dual-Tier LLM Routing, and Asynchronous Learning Analytics in the SNAG Platform. In <em>ISEIST 2026 (Malaysia)</em>.
+                </div>
+                <div class="pub-item">
+                    <strong>M. Akda Barri</strong>, Suprih Widodo, Ayu P. Sari (2026). Enhancing Computational Thinking through SNAG: A Smart Numeracy AI-Gamification Platform with Socratic Scaffolding. In <em>ICETI 3rd, 2026</em>.
+                </div>
+                <div class="pub-item">
+                    Rizki Hikmawan, Jaka Septiadi, <strong>M. Akda Barri</strong>, Dinda A. Maghfira, Nissa Arrumaisha, Rochman E. Saputro (2026). Beyond Score Agreement: Distinguishing Procedural Convergence from Pedagogical Alignment in Rubric-Constrained GenAI Assessment. In <em>ICETI 3rd, 2026</em>.
+                </div>
+                <div class="pub-item">
+                    Rizki Hikmawan, Jaka Septiadi, Dinda A. Maghfira, Nissa Arrumaisha, <strong>M. Akda Barri</strong>, Nofrendy Azin (2026). Functional Integration Across the Adaptive Decision Chain: Alpha&ndash;Beta Testing of a Vocational Assessment System. In <em>ICETI 3rd, 2026</em>.
+                </div>
+                <div class="pub-item">
+                    Suprih Widodo, <strong>M. Akda Barri</strong>, Hapizah, Intan S. Rufiana (2026). Developing the CAAN Framework: Integrating Computational Thinking and AI-Driven Adaptive Gamification for Elementary Numeracy Learning. In <em>SULE-IC 7th, 2026</em>.
+                    <div class="pub-meta-row"><span class="pub-badge">Best Presenter</span></div>
+                </div>
+                <div class="pub-item">
+                    Suprih Widodo, <strong>M. Akda Barri</strong>, Dian P. Sari, Haffiyan P. Pratama, Ayu P. Sari (2026). Integrating Adaptive Gamification into Elementary Mathematics: A Needs Analysis for the Next-Gen Math-Mastery Platform. In <em>IconMNS, 2026</em>.
+                </div>
+                <div class="pub-item">
+                    Ahmad Fauzi, Sumarni, <strong>M. Akda Barri</strong>, Syahbudin H. Hasan, Ratu Mauladaniyati, Endah Setyowati, M. Herwan Sulaiman (2026). Evaluating Digital Signal Stability of DHT11 Sensors under Variable Supply Voltages for Robust IoT System Integration. In <em>ICAPSTURE, 2026</em>.
+                </div>
+                <div class="pub-item">
+                    Ayu P. Sari, <strong>M. Akda Barri</strong>, Rizki Hikmawan (2025). Transforming Learning Engagement through Hybridized Digital and Traditional Assessment Practices in the Assessment-as-Learning Framework. In <em>ICETI 2nd, 2025</em>.
+                    <div class="pub-meta-row"><span class="pub-badge">Best Presenter</span></div>
+                </div>
             </div>
 
-            <div class="pub-item">
-                Suprih Widodo, Aisyah H. Alifah, Jaka Septiadi, Dian P. Sari, <strong>M. Akda Barri</strong>, Rahma Maulida (2025). Enhancing Computational Thinking in STEM Education through Interactive Programming Media: Evidence of an Equalizing Effect from a Quasi-Experimental Study. <em>Journal of Educational Science and Technology, 11(3)</em>.
-                <span class="pub-contribution">[Contribution: 15% – Led manuscript formatting, executed extensive peer-review revisions, and managed the editorial submission process.]</span>
+            <div class="pub-group" data-pub="services">
+                <h3 class="subsection-header"><i class="fa-solid fa-pen-nib"></i> Editorial &amp; Peer Review Services</h3>
+
+                <div class="item-row">
+                    <div class="item-header">
+                        <div class="item-title">Managing Editor &ndash; INTEGRATED Journal</div>
+                        <div class="item-date">Mar 2026 &ndash; Present</div>
+                    </div>
+                    <div class="item-subtitle">Journal of Information Technology and Vocational Education (UPI Purwakarta)</div>
+                </div>
+                <div class="item-row">
+                    <div class="item-header">
+                        <div class="item-title">Invited Reviewer &ndash; <a href="https://link.springer.com/journal/10639" target="_blank" class="inline-link">Education and Information Technologies (EAIT)</a></div>
+                        <div class="item-date">Dec 2026</div>
+                    </div>
+                    <div class="item-subtitle">Springer &middot; Scopus Q1</div>
+                </div>
+                <div class="item-row">
+                    <div class="item-header">
+                        <div class="item-title">Invited Reviewer &ndash; <a href="https://www.ojed.org/index.php/jise" target="_blank" class="inline-link">Journal of Interdisciplinary Studies in Education (JISE)</a></div>
+                        <div class="item-date">Nov 2026</div>
+                    </div>
+                    <div class="item-subtitle">OJED &middot; Scopus Q1</div>
+                </div>
+                <div class="item-row">
+                    <div class="item-header">
+                        <div class="item-title">Sub-Reviewer &ndash; <a href="https://ejournal.upi.edu/index.php/ijost/" target="_blank" class="inline-link">Indonesian Journal of Science and Technology (IJoST)</a></div>
+                        <div class="item-date">Nov 2026</div>
+                    </div>
+                    <div class="item-subtitle">UPI &middot; Scopus Q1</div>
+                </div>
+                <div class="item-row">
+                    <div class="item-header">
+                        <div class="item-title">Invited Reviewer &ndash; <a href="https://journal.seriousgamessociety.org/" target="_blank" class="inline-link">International Journal of Serious Games (IJSG)</a></div>
+                        <div class="item-date">Oct 2026</div>
+                    </div>
+                    <div class="item-subtitle">Serious Games Society &middot; Scopus Q2</div>
+                </div>
+                <div class="item-row">
+                    <div class="item-header">
+                        <div class="item-title">Invited Reviewer &ndash; <a href="https://www.thejeo.com/" target="_blank" class="inline-link">Journal of Educators Online (JEO)</a></div>
+                        <div class="item-date">Oct 2026</div>
+                    </div>
+                    <div class="item-subtitle">Peer Review Board &middot; Scopus Q2</div>
+                </div>
+                <div class="item-row">
+                    <div class="item-header">
+                        <div class="item-title">Sub-Reviewer &ndash; <a href="https://journals.plos.org/plosone/" target="_blank" class="inline-link">PLOS ONE</a></div>
+                        <div class="item-date">Jun 2026</div>
+                    </div>
+                    <div class="item-subtitle">PLOS &middot; Scopus Q1</div>
+                </div>
             </div>
         </section>
 
+        <!-- CV -->
         <section id="cv">
             <h2 class="section-header">Curriculum Vitae</h2>
             <div class="cv-card">
                 <h3>Complete Academic Record</h3>
-                <p style="color: var(--text-secondary); margin-top: 0.5rem; margin-bottom: 1rem;">Last updated: April 2026</p>
-                <a href="https://drive.google.com/file/d/1tIMaZtWSnVrGlpRmo_8o0iU7oi2CxkEp/view" target="_blank" class="download-btn">
-                    <i class="fa-solid fa-file-pdf"></i> Download CV (PDF)
-                </a>
+                <p style="color: var(--text-secondary); margin-top: 0.5rem;">Includes full research history, 8 journal publications, 8 international conferences, editorial services, and references.</p>
+                <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.35rem;">Last updated: December 2026</p>
+                <div class="cv-actions">
+                    <a href="https://drive.google.com/file/d/1iikKN_PvyshPlfMZOVAf_scn-YlWqIfH/view?usp=sharing" target="_blank" class="download-btn">
+                        <i class="fa-solid fa-file-pdf"></i> Download Full CV (PDF)
+                    </a>
+                    <a href="mailto:akdafathul@gmail.com" class="download-btn secondary">
+                        <i class="fa-solid fa-envelope"></i> Contact via Email
+                    </a>
+                </div>
             </div>
         </section>
 
     </main>
 
-   <footer>
+    <footer>
         <div class="container footer-flex">
             <div>
-                <p>© 2026 Muhamad Akda Barri. All rights reserved.</p>
-                <p style="font-style: italic; font-weight: 400; margin-top: 0.25rem;">Last updated: April 2026</p>
+                <p>&copy; 2026 Muhamad Akda Fathul Barri. All rights reserved.</p>
+                <p style="font-style: italic; font-weight: 400; margin-top: 0.2rem;">Last updated: December 2026</p>
             </div>
             <div style="display: flex; gap: 1rem; font-size: 1.2rem;">
-                <a href="https://linkedin.com/in/muhamadakda" target="_blank" style="color: var(--text-secondary);"><i class="fa-brands fa-linkedin"></i></a>
-                <a href="https://github.com/akdabarri" target="_blank" style="color: var(--text-secondary);"><i class="fa-brands fa-github"></i></a>
-                <a href="https://scholar.google.com/citations?user=sEPzhM8AAAAJ&hl=en" target="_blank" style="color: var(--text-secondary);"><i class="fa-solid fa-graduation-cap"></i></a>
+                <a href="mailto:akdafathul@gmail.com" aria-label="Email" style="color: var(--text-secondary);"><i class="fa-solid fa-envelope"></i></a>
+                <a href="https://linkedin.com/in/muhamadakda" target="_blank" aria-label="LinkedIn" style="color: var(--text-secondary);"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="https://github.com/akdabarri" target="_blank" aria-label="GitHub" style="color: var(--text-secondary);"><i class="fa-brands fa-github"></i></a>
+                <a href="https://scholar.google.com/citations?user=sEPzhM8AAAAJ&hl=en" target="_blank" aria-label="Google Scholar" style="color: var(--text-secondary);"><i class="fa-solid fa-graduation-cap"></i></a>
             </div>
         </div>
     </footer>
 
     <script>
         function showSection(sectionId) {
-            // Hide all sections
             document.querySelectorAll('section').forEach(section => {
                 section.classList.remove('active');
             });
-            // Show target section
-            document.getElementById(sectionId).classList.add('active');
-            
-            // Update Nav Active State
+            const target = document.getElementById(sectionId);
+            if (target) target.classList.add('active');
+
             document.querySelectorAll('.nav-link').forEach(link => {
                 link.classList.remove('active');
-                if(link.getAttribute('onclick').includes(sectionId)) {
+                const handler = link.getAttribute('onclick') || '';
+                if (handler.includes("'" + sectionId + "'")) {
                     link.classList.add('active');
                 }
             });
-            
-            // Scroll to top
-            window.scrollTo(0,0);
+            window.scrollTo(0, 0);
+        }
+
+        function filterExp(category, btn) {
+            document.querySelectorAll('#experience .filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('#experience .item-row').forEach(row => {
+                if (category === 'all' || row.dataset.cat === category) {
+                    row.classList.remove('hidden');
+                } else {
+                    row.classList.add('hidden');
+                }
+            });
+        }
+
+        function filterPub(group, btn) {
+            document.querySelectorAll('#publications .filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('#publications .pub-group').forEach(el => {
+                if (group === 'all' || el.dataset.pub === group) {
+                    el.classList.remove('hidden');
+                } else {
+                    el.classList.add('hidden');
+                }
+            });
         }
     </script>
 </body>
